@@ -12,6 +12,8 @@ public class PauseMenuController : MonoBehaviour
     [SerializeField] private GameObject runeListOverlay;
     [SerializeField] private GameObject itemListOverlay;
     [SerializeField] private GameObject exitOptionsButton;
+    [SerializeField] private GameObject configOptionsButton;
+    [SerializeField] private GameObject exitConfirmationText;
     [SerializeField] private float pauseFadeMultiplier;
 
     private Image pauseOverlayImage;
@@ -38,6 +40,13 @@ public class PauseMenuController : MonoBehaviour
             Time.timeScale = 0;
             playerController.DisablePlayerInput();
             exitOptionsButton.SetActive(true);
+            configOptionsButton.SetActive(true);
+
+            if (exitConfirmationText.activeSelf)
+            {
+                exitOptionsButton.SetActive(false);
+                configOptionsButton.SetActive(false);
+            }
 
             ShowInventoryItems();
             PauseFadeIn();
@@ -48,6 +57,7 @@ public class PauseMenuController : MonoBehaviour
             Time.timeScale = 1;
             playerController.EnablePlayerInput();
             exitOptionsButton.SetActive(false);
+            configOptionsButton.SetActive(false);
 
             DisableInventoryItems();
             PauseFadeOut();            

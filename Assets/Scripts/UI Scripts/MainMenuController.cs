@@ -5,6 +5,8 @@ public class MainMenuController : MonoBehaviour
 {
     [Header ("Main Menu Stuff")]
     [SerializeField] private GameObject NewGameButton;
+    [SerializeField] private GameObject LoadGameButton;
+    [SerializeField] private GameObject ExitGameButton;
     [SerializeField] private GameObject YesNewGameButton;
     [SerializeField] private GameObject NoNewGameButton;
     [SerializeField] private GameObject ConfirmationTextNewGame;
@@ -14,6 +16,11 @@ public class MainMenuController : MonoBehaviour
     void Start()
     {
         dataPersistanceManager = GetComponent<DataPersistanceManager>();
+
+        if (dataPersistanceManager.gameData.freshStart == true)
+        {
+            LoadGameButton.SetActive(false);
+        }
     }
 
     public void OnNewGame()
@@ -26,6 +33,8 @@ public class MainMenuController : MonoBehaviour
         else
         {
             NewGameButton.SetActive(false);
+            LoadGameButton.SetActive(false);
+            ExitGameButton.SetActive(false);
             YesNewGameButton.SetActive(true);
             NoNewGameButton.SetActive(true);
             ConfirmationTextNewGame.SetActive(true);
@@ -42,6 +51,8 @@ public class MainMenuController : MonoBehaviour
     public void OnNewGameClickCancelation()
     {
         NewGameButton.SetActive(true);
+        LoadGameButton.SetActive(true);
+        ExitGameButton.SetActive(true);
         YesNewGameButton.SetActive(false);
         NoNewGameButton.SetActive(false);
         ConfirmationTextNewGame.SetActive(false);
