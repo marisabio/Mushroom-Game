@@ -36,7 +36,7 @@ MonoBehaviour:
     m_Value: 1
   EnableScreenBend:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0
   ScreenBend:
     m_OverrideState: 1
     m_Value: 3
@@ -44,7 +44,7 @@ MonoBehaviour:
     m_OverrideState: 1
     m_Value: 0.539
   VignetteOpacity:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: 0.893
   ScanLineVerticalOpacity:
     m_OverrideState: 1
@@ -81,7 +81,7 @@ MonoBehaviour:
     m_Value: 0.96
   EnableTrackerLine:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0
   TrackingSpeed:
     m_OverrideState: 1
     m_Value: 4.8
@@ -89,14 +89,14 @@ MonoBehaviour:
     m_OverrideState: 1
     m_Value: 12.1
   GlitchChance:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: 0.083
   GlitchLength:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: 15
   EnableSignalInterference:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0
   InterferenceFrequency:
     m_OverrideState: 1
     m_Value: 80.2
