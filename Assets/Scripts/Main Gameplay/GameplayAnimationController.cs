@@ -10,15 +10,11 @@ public class GameplayAnimationController : MonoBehaviour
     private InventoryController inventoryController;
     private Animator animator;
 
-    private int itemCount;
-
     void Start()
     {
         playerController = GetComponentInParent<PlayerController>();
         inventoryController = GetComponentInParent<InventoryController>();
         animator = GetComponent<Animator>();
-
-        itemCount = inventoryController.itemList.Count;
     }
 
     void Update()
@@ -47,7 +43,6 @@ public class GameplayAnimationController : MonoBehaviour
     {
         animator.Play("Taking Item");
         StartCoroutine(TakingItemAnimationTimer());
-        itemCount = inventoryController.itemList.Count;
     }
 
     private IEnumerator TakingItemAnimationTimer()
@@ -68,5 +63,4 @@ public class GameplayAnimationController : MonoBehaviour
             animator.SetBool("isWaving", false);
         }
     }
-
 }

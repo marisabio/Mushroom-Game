@@ -16,6 +16,7 @@ public class MainMenuController : MonoBehaviour
     void Start()
     {
         dataPersistanceManager = GetComponent<DataPersistanceManager>();
+        dataPersistanceManager.SaveGame();
 
         if (dataPersistanceManager.gameData.freshStart == true)
         {
@@ -28,6 +29,9 @@ public class MainMenuController : MonoBehaviour
         if (dataPersistanceManager.gameData.freshStart == true)
         {
             dataPersistanceManager.NewGame();
+            dataPersistanceManager.gameData.freshStart = false;
+            dataPersistanceManager.SaveGame();
+
             SceneManager.LoadSceneAsync(1);
         }
         else

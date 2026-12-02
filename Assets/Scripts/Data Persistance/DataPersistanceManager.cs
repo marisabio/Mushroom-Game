@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 public class DataPersistanceManager : MonoBehaviour
 {
-    [Header ("File Storage Config")]
+    [Header ("File Config")]
     [SerializeField] private string fileName;
 
     [System.NonSerialized] public GameData gameData;
@@ -62,11 +62,6 @@ public class DataPersistanceManager : MonoBehaviour
         foreach (IDataPersistance dataPersistanceObject in dataPersistancesObjects)
         {
             dataPersistanceObject.SaveData(gameData);
-        }
-
-        if (gameData.freshStart)
-        {
-            gameData.freshStart = false;
         }
         
         dataHandler.Save(gameData);

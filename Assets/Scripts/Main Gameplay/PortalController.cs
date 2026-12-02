@@ -5,7 +5,6 @@ using UnityEngine.SceneManagement;
 public class PortalController : MonoBehaviour, IDataPersistance
 {
     [Header ("Portal Settings")]
-    [SerializeField] string label;
     [SerializeField] int levelIndex;
     [SerializeField] private GameObject portalOverlay;
     [SerializeField] private float portalFadeMultiplier;
@@ -17,9 +16,12 @@ public class PortalController : MonoBehaviour, IDataPersistance
     private bool newScene;
     private bool beginSceneTransition = false;
     private bool isNextSceneReady = false;
+    private DataPersistanceManager dataPersistanceManager;
 
     void Start()
     {
+        dataPersistanceManager = GetComponentInParent<DataPersistanceManager>();
+
         portalOverlayImage = portalOverlay.GetComponent<Image>();
         portalOverlayImage.color = new Color (portalOverlayImage.color.r, portalOverlayImage.color.g, portalOverlayImage.color.b, 1f);
         portalOverlay.SetActive(true);
@@ -32,6 +34,7 @@ public class PortalController : MonoBehaviour, IDataPersistance
         {
             lastScene = currentScene;
             PortalFadeOut();
+            dataPersistanceManager.SaveGame();
 
             if (isNextSceneReady)
             {

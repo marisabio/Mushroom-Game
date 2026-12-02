@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
 
-public class PlayerController : MonoBehaviour, IDataPersistance
+public class PlayerController : MonoBehaviour
 {
     [Header ("Input Settings")] 
     public InputAction primaryMouseAction;
@@ -147,16 +147,6 @@ public class PlayerController : MonoBehaviour, IDataPersistance
         {
             canInteract = false;
         }
-    }
-
-    public void LoadData(GameData data)
-    {
-        transform.position = data.playerPosition;
-    }
-
-    public void SaveData(GameData data)
-    {
-        data.playerPosition = transform.position;
     }
 
 }
