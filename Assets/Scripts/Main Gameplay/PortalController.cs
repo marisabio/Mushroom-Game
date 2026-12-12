@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class PortalController : MonoBehaviour, IDataPersistance
 {
@@ -9,37 +10,30 @@ public class PortalController : MonoBehaviour, IDataPersistance
     [SerializeField] private GameObject portalOverlay;
     [SerializeField] private float portalFadeMultiplier;
 
-    private Image portalOverlayImage;
+    private Animator portalOverlayAnimator;
     private int currentScene;
     private int lastScene;
     private Scene scene;
-    private bool newScene;
     private bool beginSceneTransition = false;
-    private bool isNextSceneReady = false;
     private DataPersistanceManager dataPersistanceManager;
 
     void Start()
     {
         dataPersistanceManager = GetComponentInParent<DataPersistanceManager>();
 
-        portalOverlayImage = portalOverlay.GetComponent<Image>();
-        portalOverlayImage.color = new Color (portalOverlayImage.color.r, portalOverlayImage.color.g, portalOverlayImage.color.b, 1f);
+        portalOverlayAnimator = portalOverlay.GetComponent<Animator>();
+        
         portalOverlay.SetActive(true);
         
-        newScene = true;
+        PortalFadeIn();
 
         scene = SceneManager.GetActiveScene();
 
         if (currentScene != scene.buildIndex)
         {
             lastScene = currentScene;
-            PortalFadeOut();
             dataPersistanceManager.SaveGame();
-
-            if (isNextSceneReady)
-            {
-                SceneManager.LoadSceneAsync(levelIndex);
-            }
+            StartCoroutine(nameof(PortalFadeIn));
         }
 
         currentScene = scene.buildIndex;
@@ -47,19 +41,9 @@ public class PortalController : MonoBehaviour, IDataPersistance
 
     void Update()
     {
-        if (newScene)
-        {
-            PortalFadeIn();
-        }
-
         if (beginSceneTransition)
         {
-            PortalFadeOut();
-
-            if (isNextSceneReady)
-            {
-                SceneManager.LoadSceneAsync(levelIndex);
-            }
+            StartCoroutine(nameof(PortalFadeOut));
         }
     }
 
@@ -71,32 +55,18 @@ public class PortalController : MonoBehaviour, IDataPersistance
         }
     }
 
-    private void PortalFadeOut()
+    private IEnumerator PortalFadeOut()
     {
-        if (portalOverlayImage.color.a < 1f && !isNextSceneReady)
-        {
-            portalOverlayImage.color = new Color (portalOverlayImage.color.r, portalOverlayImage.color.g, portalOverlayImage.color.b, portalOverlayImage.color.a + 0.1f * portalFadeMultiplier * Time.deltaTime); 
+        portalOverlayAnimator.Play("Fade Out Portal");    
             
-            if (portalOverlayImage.color.a >= 1f)
-            {
-                isNextSceneReady = true;
-            }
+        yield return new WaitForSeconds(1);
 
-        }
+        SceneManager.LoadSceneAsync(levelIndex);
     }
 
     private void PortalFadeIn()
     {
-        if (portalOverlayImage.color.a > 0f)
-        {
-            portalOverlayImage.color = new Color (portalOverlayImage.color.r, portalOverlayImage.color.g, portalOverlayImage.color.b, portalOverlayImage.color.a - 0.1f * portalFadeMultiplier * Time.deltaTime); 
-        }
-
-        if (portalOverlayImage.color.a <= 0f)
-        {
-            newScene = false;
-        }
-        
+        portalOverlayAnimator.Play("Fade In Portal"); 
     }
 
     public void LoadData(GameData data)
